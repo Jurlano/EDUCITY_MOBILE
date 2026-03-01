@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Student Dashboard · CYBER</title>
+<!-- Cyber/tech font - Inter matches cyber aesthetic -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- FontAwesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    /* ======================================================
+       CYBER THEME - DARK, TECH, GLITCH, NEON ACCENTS
+       PROCESS / LOGIC: 100% IDENTICAL
+       Only visual design changed to CYBER aesthetic
+    ====================================================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0b0f1c;
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.03) 0%, transparent 20%),
+            radial-gradient(circle at 90% 50%, rgba(255, 0, 255, 0.03) 0%, transparent 25%),
+            linear-gradient(135deg, #030614 0%, #121a2f 100%);
+        display: flex;
+        justify-content: center;
+        color: #e0f2fe;
+        padding: 12px 0 20px;
+        position: relative;
+    }
+
+    /* scanline effect */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.03) 0px, rgba(255, 0, 255, 0.02) 2px, transparent 4px);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* glitch overlay */
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 60%);
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 440px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* ===== HEADER – cyber deck ===== */
+    .header {
+        background: rgba(8, 15, 26, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 24px 20px;
+        text-align: center;
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), inset 0 0 10px rgba(0, 255, 255, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+        opacity: 0.1;
+        z-index: -1;
+        border-radius: 18px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: #a0f0ff;
+        text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+        margin-bottom: 6px;
+    }
+
+    .header h1 i {
+        color: #ff00ff;
+        text-shadow: 0 0 5px #ff00ff;
+        font-size: 26px;
+    }
+
+    .header p {
+        font-size: 13px;
+        opacity: 0.9;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(0, 255, 255, 0.1);
+        padding: 6px 16px;
+        border-radius: 60px;
+        width: fit-content;
+        margin: 10px auto 0;
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        color: #b0f0ff;
+        letter-spacing: 0.5px;
+    }
+
+    /* ===== STATS – cyber cards ===== */
+    .stats {
+        display: flex;
+        gap: 14px;
+        margin: 4px 0 2px;
+    }
+
+    .stat {
+        flex: 1;
+        background: rgba(8, 15, 26, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 18px 6px;
+        text-align: center;
+        border: 1px solid rgba(255, 0, 255, 0.3);
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.1), inset 0 0 5px rgba(255, 0, 255, 0.1);
+        transition: 0.15s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, transparent);
+    }
+
+    .stat:hover {
+        border-color: #00ffff;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .stat h2 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 4px;
+        color: #fff;
+        text-shadow: 0 0 5px #00ffff;
+    }
+
+    .stat span {
+        font-size: 12px;
+        font-weight: 600;
+        opacity: 0.9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: #b0f0ff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .present i, .late i, .absent i {
+        font-size: 12px;
+    }
+
+    .present { color: #00ffff; }
+    .absent { color: #ff66aa; }
+    .late { color: #ffaa00; }
+
+    /* ===== CALENDAR – cyber grid ===== */
+    .calendar {
+        background: rgba(8, 15, 26, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 22px 18px;
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .calendar-header button {
+        background: rgba(0, 255, 255, 0.1);
+        border: 1px solid #00ffff;
+        color: #00ffff;
+        font-size: 20px;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.15s;
+        text-shadow: 0 0 5px #00ffff;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    }
+
+    .calendar-header button:hover {
+        background: rgba(0, 255, 255, 0.2);
+        transform: scale(0.95);
+        box-shadow: 0 0 15px #00ffff;
+    }
+
+    .calendar-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        background: rgba(255, 0, 255, 0.1);
+        padding: 8px 18px;
+        border-radius: 60px;
+        border: 1px solid #ff00ff;
+        color: #ffaaff;
+        text-shadow: 0 0 5px #ff00ff;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        text-align: center;
+    }
+
+    .day-name {
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0.9;
+        padding-bottom: 8px;
+        color: #00ffff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-shadow: 0 0 3px #00ffff;
+    }
+
+    .day {
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        background: rgba(0, 255, 255, 0.05);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        color: #b0f0ff;
+        transition: 0.1s;
+        position: relative;
+    }
+
+    .day.present {
+        background: rgba(0, 255, 255, 0.2);
+        border: 1px solid #00ffff;
+        color: #00ffff;
+        font-weight: 700;
+        text-shadow: 0 0 5px #00ffff;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    .day.absent {
+        background: rgba(255, 0, 255, 0.1);
+        border: 1px solid #ff00ff;
+        color: #ff99cc;
+    }
+
+    .day.late {
+        background: rgba(255, 170, 0, 0.1);
+        border: 1px solid #ffaa00;
+        color: #ffcc66;
+    }
+
+    .day.today {
+        outline: 2px solid #00ffff;
+        outline-offset: 2px;
+        box-shadow: 0 0 15px #00ffff;
+    }
+
+    /* ===== TIMELINE – cyber logs ===== */
+    .timeline {
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card {
+        background: rgba(8, 15, 26, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 18px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+        transition: 0.15s;
+    }
+
+    .card:hover {
+        border-color: #ff00ff;
+        box-shadow: 0 0 15px #ff00ff;
+    }
+
+    .card div:first-child {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #b0f0ff;
+        letter-spacing: 0.3px;
+    }
+
+    .card div:last-child {
+        font-weight: 700;
+        padding: 6px 18px;
+        border-radius: 60px;
+        font-size: 13px;
+        background: rgba(0, 255, 255, 0.1);
+        color: #00ffff;
+        border: 1px solid #00ffff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* ===== REGISTRA BUTTON - CYBER ===== */
+    .btn-registra {
+        width: 100%;
+        border: none;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        background: rgba(8, 15, 26, 0.8);
+        backdrop-filter: blur(10px);
+        color: #ffaa00;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid #ffaa00;
+        box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);
+        transition: all 0.2s ease;
+        margin-top: 8px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-registra::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ffaa00, #ff00ff);
+        transition: 0.3s;
+    }
+
+    .btn-registra:hover::before {
+        left: 100%;
+    }
+
+    .btn-registra:hover {
+        background: rgba(255, 170, 0, 0.1);
+        border-color: #ffaa00;
+        box-shadow: 0 0 20px #ffaa00;
+        transform: scale(0.98);
+    }
+
+    .btn-registra i {
+        color: #ffaa00;
+        font-size: 1.1rem;
+    }
+
+    /* ===== LOGOUT BUTTON – cyber ===== */
+    .logout {
+        width: 100%;
+        border: none;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        background: rgba(8, 15, 26, 0.8);
+        backdrop-filter: blur(10px);
+        color: #ff3366;
+        margin-top: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid #ff3366;
+        box-shadow: 0 0 15px rgba(255, 51, 102, 0.2);
+        transition: all 0.25s ease;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .logout::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ff3366, #ff00ff);
+        transition: 0.3s;
+    }
+
+    .logout:hover::before {
+        left: 100%;
+    }
+
+    .logout:hover {
+        background: rgba(255, 51, 102, 0.1);
+        border-color: #ff3366;
+        box-shadow: 0 0 20px #ff3366;
+        transform: scale(0.98);
+    }
+
+    .logout i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+    }
+
+    .logout:hover i {
+        transform: translateX(6px);
+    }
+
+    /* ===== LOGOUT OVERLAY – cyber ===== */
+    .logout-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #030614;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 99999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 30%),
+            radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 30%);
+    }
+
+    .logout-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .logout-spinner {
+        width: 70px;
+        height: 70px;
+        border: 3px solid rgba(0, 255, 255, 0.2);
+        border-top: 3px solid #00ffff;
+        border-right: 3px solid #ff00ff;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+        margin-bottom: 24px;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    }
+
+    .logout-message {
+        color: #00ffff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+        animation: glitch 1.5s infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes glitch {
+        0%, 100% { opacity: 1; transform: skew(0deg); }
+        95% { opacity: 0.8; transform: skew(2deg); }
+        96% { opacity: 0.9; transform: skew(-2deg); }
+        97% { opacity: 1; transform: skew(0deg); }
+    }
+
+    /* ===== responsive ===== */
+    @media (max-width: 400px) {
+        .wrapper { padding: 10px; }
+        .stat h2 { font-size: 24px; }
+        .day { height: 40px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- LOGOUT ANIMATION OVERLAY (hidden by default) -->
+<div id="logoutOverlay" class="logout-overlay">
+    <div class="logout-spinner"></div>
+    <div class="logout-message">>_ LOGGING OUT</div>
+</div>
+
+<div class="wrapper">
+    <!-- HEADER – cyber style -->
+    <div class="header">
+        <h1>
+            <i class="fas fa-robot"></i> 
+            <span id="studentName"></span>
+        </h1>
+        <p>
+            <i class="fas fa-shield-hal"></i> // CYBER DASHBOARD //
+            <i class="fas fa-bolt"></i>
+        </p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats" id="stats"></div>
+
+    <!-- CALENDAR -->
+    <div class="calendar" id="calendar"></div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" id="timeline"></div>
+
+    <!-- REGISTRA BUTTON - CYBER -->
+    <button class="btn-registra" onclick="openRegistra()">
+        <i class="fas fa-address-book"></i>
+        <span>>_ CALL REGISTRA</span>
+        <i class="fas fa-external-link-alt"></i>
+    </button>
+
+    <!-- LOGOUT BUTTON -->
+    <button class="logout" id="logoutBtn" onclick="logout()">
+        <i class="fas fa-power-off"></i> 
+        <span>>_ LOGOUT</span>
+    </button>
+</div>
+
+<script>
+    // ************************************************************
+    //   PROCESS / LOGIC / API CALLS : 100% IDENTICAL
+    //   ONLY VISUAL DESIGN CHANGED TO CYBER THEME
+    // ************************************************************
+
+    const student = JSON.parse(localStorage.getItem("currentStudent"));
+    if(!student) location.href="login.html";
+
+    document.getElementById("studentName").innerText = `>_ ${student.name}`;
+
+    let attendanceRecords=[];
+    let currentMonth = new Date().getMonth();
+    let currentYear  = new Date().getFullYear();
+
+    async function loadAttendance(){
+        const res = await fetch("https://695cfcb879f2f34749d695a2.mockapi.io/attendance");
+        const data = await res.json();
+        attendanceRecords = data.filter(r=>r.studentId===student.id);
+
+        updateStats();
+        buildCalendar();
+        buildTimeline();
+    }
+
+    function updateStats(){
+        const present = attendanceRecords.filter(r=>r.status==="Present").length;
+        const late = attendanceRecords.filter(r=>r.status==="Late").length;
+        const absent = attendanceRecords.filter(r=>r.status==="Absent").length;
+
+        document.getElementById("stats").innerHTML=`
+            <div class="stat present"><h2>${present}</h2><span><i class="fas fa-check-circle"></i> // PRESENT</span></div>
+            <div class="stat late"><h2>${late}</h2><span><i class="fas fa-clock"></i> // LATE</span></div>
+            <div class="stat absent"><h2>${absent}</h2><span><i class="fas fa-times-circle"></i> // ABSENT</span></div>
+        `;
+    }
+
+    function buildCalendar(){
+        const cal=document.getElementById("calendar");
+        const days=new Date(currentYear,currentMonth+1,0).getDate();
+        const start=new Date(currentYear,currentMonth,1).getDay();
+        const today=new Date();
+
+        const map={};
+        attendanceRecords.forEach(r=>{
+            map[r.date]=r.status.toLowerCase();
+        });
+
+        let html=`
+        <div class="calendar-header">
+            <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+            <h3>${new Date(currentYear,currentMonth).toLocaleString("default",{month:"long"})} ${currentYear}</h3>
+            <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid">
+        `;
+
+        ["S","M","T","W","T","F","S"].forEach(d=>html+=`<div class="day-name">${d}</div>`);
+        for(let i=0;i<start;i++) html+=`<div></div>`;
+
+        for(let d=1;d<=days;d++){
+            const key=`${currentYear}-${String(currentMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+            const isToday = d===today.getDate() && currentMonth===today.getMonth() && currentYear===today.getFullYear();
+            html+=`<div class="day ${map[key]||""} ${isToday?"today":""}">${d}</div>`;
+        }
+
+        cal.innerHTML=html+"</div>";
+    }
+
+    function changeMonth(step){
+        currentMonth+=step;
+        if(currentMonth<0){currentMonth=11;currentYear--;}
+        if(currentMonth>11){currentMonth=0;currentYear++;}
+        buildCalendar();
+    }
+
+    function buildTimeline(){
+        const t=document.getElementById("timeline");
+        t.innerHTML="";
+        attendanceRecords.forEach(r=>{
+            let statusIcon = '';
+            if(r.status === 'Present') statusIcon = '<i class="fas fa-check-circle" style="margin-right:8px; color:#00ffff;"></i>';
+            else if(r.status === 'Late') statusIcon = '<i class="fas fa-clock" style="margin-right:8px; color:#ffaa00;"></i>';
+            else if(r.status === 'Absent') statusIcon = '<i class="fas fa-times-circle" style="margin-right:8px; color:#ff66aa;"></i>';
+            
+            t.innerHTML+=`
+            <div class="card">
+                <div><i class="fas fa-calendar-day" style="color: #00ffff;"></i> ${r.date}</div>
+                <div style="display: flex; align-items: center;">${statusIcon} ${r.status}</div>
+            </div>`;
+        });
+    }
+
+    // ===== OPEN REGISTRA PAGE =====
+    window.openRegistra = function() {
+        alert("[SYSTEM] >_ Accessing Registra Office...");
+        setTimeout(() => {
+            window.location.href = "register.html";
+        }, 500);
+    };
+
+    // ===== LOGOUT FUNCTION =====
+    function logout(){
+        const logoutBtn = document.getElementById('logoutBtn');
+        const overlay = document.getElementById('logoutOverlay');
+        
+        if (logoutBtn) {
+            logoutBtn.classList.add('logging-out');
+        }
+        
+        if (overlay) {
+            overlay.classList.add('active');
+        }
+        
+        setTimeout(() => {
+            localStorage.clear();
+            location.href = "index.html";
+        }, 1200);
+    }
+
+    loadAttendance();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>cyber::student · mobile node</title>
+<!-- Cyber/line fonts: Inter + Space Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ===== CYBER / LINE NETWORKING - BLACK/WHITE MONOCHROME ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0c0f14;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    position: relative;
+    padding: 16px;
+}
+
+/* cyber grid overlay */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 60% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 10px);
+    z-index: 0;
+}
+
+/* ===== LOGIN CARD – SHARP LINES, NO GLASS ===== */
+.login-container {
+    background: #11161e;
+    padding: 32px 24px 28px;
+    border: 2px solid #2e3847;
+    box-shadow: 8px 8px 0 #080c12;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 2;
+    transition: 0.1s ease;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; width: 30%; height: 4px;
+    background: #90a0c0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.login-container:hover::before {
+    opacity: 1;
+}
+
+/* ===== HEADER – crisp, line style ===== */
+.login-container h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    border-bottom: 2px dashed #334153;
+    padding-bottom: 16px;
+}
+
+.login-container h2 i {
+    color: #90a5cc;
+    font-size: 28px;
+}
+
+/* student badge – line style */
+.student-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1c2432;
+    padding: 8px 18px;
+    border: 2px solid #354152;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a0b5d0;
+    margin-bottom: 24px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* ===== INPUT GROUPS – mobile optimized, sharp lines ===== */
+.input-group {
+    margin-bottom: 22px;
+    text-align: left;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #90a2c0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    text-transform: uppercase;
+}
+
+/* icon inside input – line style */
+.input-icon {
+    position: relative;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7f8fa8;
+    font-size: 1.1rem;
+    z-index: 2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 16px 16px 52px;
+    border: 2px solid #2a323e;
+    background: #0d1219;
+    font-size: 16px;
+    color: #f0f4fc;
+    transition: 0.1s linear;
+    font-weight: 400;
+}
+
+.input-group input:focus {
+    border-color: #90a0b8;
+    outline: none;
+    background: #11171f;
+}
+
+.input-group input::placeholder {
+    color: #4e5a6b;
+    font-weight: 300;
+}
+
+/* ===== LOGIN BUTTON – big, bold, line style ===== */
+.login-btn {
+    width: 100%;
+    padding: 18px 16px;
+    border: 2px solid #4d5b70;
+    background: #1f2937;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 4px 4px 0 #0b0f13;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.login-btn i {
+    font-size: 1.2rem;
+}
+
+.login-btn:hover {
+    background: #2a3647;
+    border-color: #a0b2cc;
+    box-shadow: 6px 6px 0 #0b0f13;
+    transform: translate(-2px, -2px);
+}
+
+/* ===== FOOTER – line minimal ===== */
+.login-footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.8rem;
+    color: #7b8baa;
+    font-weight: 500;
+    padding-top: 12px;
+    border-top: 2px solid #232d3c;
+}
+
+/* ===== LOADING OVERLAY – line style ===== */
+#loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0e14;
+    border: 2px solid #2a313e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: inset 0 0 0 2px #1a212c;
+}
+
+#loadingOverlay .spinner {
+    border: 4px solid #1f2937;
+    border-top: 4px solid #90a5cc;
+    width: 58px;
+    height: 58px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== SECURITY NOTE – line style ===== */
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 4px;
+    color: #8e9fb8;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: #151c26;
+    padding: 10px;
+    border: 2px solid #2e3847;
+}
+
+/* ===== MOBILE OPTIMIZATION – extra small ===== */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 28px 20px 24px;
+    }
+    .login-container h2 {
+        font-size: 26px;
+    }
+    .input-group input {
+        padding: 15px 15px 15px 50px;
+    }
+    .login-btn {
+        padding: 16px;
+    }
+}
+
+/* ===== TOUCH OPTIMIZATION ===== */
+button, input {
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+}
+
+/* consistent spacing */
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <!-- modern header with icon – mobile scale -->
+    <h2>
+        <i class="fas fa-circle-nodes"></i> STUDENT NODE
+    </h2>
+    <!-- student badge – line style -->
+    <div class="student-badge">
+        <i class="fas fa-id-card"></i> ASIANISTA · MOBILE ACCESS
+    </div>
+
+    <form id="loginForm">
+        <!-- EMAIL with icon -->
+        <div class="input-group">
+            <label for="email">EMAIL</label>
+            <div class="input-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="NODE@ASIANISTA.EDU" autocomplete="email" required>
+            </div>
+        </div>
+        <!-- PASSWORD with icon -->
+        <div class="input-group">
+            <label for="password">PASSWORD</label>
+            <div class="input-icon">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+        </div>
+
+        <!-- subtle security badge – line style -->
+        <div class="security-note">
+            <i class="fas fa-shield-alt"></i> MOCKAPI SECURED
+            <i class="fas fa-circle" style="font-size: 4px; color: #4f607a;"></i>
+            <i class="fas fa-mobile-alt"></i> v6.2
+        </div>
+        
+        <button type="submit" class="login-btn">
+            <span>LOG IN</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </form>
+
+    <div class="login-footer">
+        <i class="fas fa-phone-alt" style="margin-right: 6px;"></i> © 2026 CHICHI · NODE READY
+    </div>
+</div>
+
+<!-- Loading Overlay – line style -->
+<div id="loadingOverlay">
+    <div class="spinner"></div>
+    <span style="font-size: 1.4rem; font-weight: 500; letter-spacing: 1px;">AUTHENTICATING</span>
+    <span style="font-size: 0.9rem; opacity: 0.9; margin-top: 8px;">MOCKAPI · SECURE</span>
+</div>
+
+<!-- ===== PROCESS – EXACTLY THE SAME, DESIGN ONLY UPDATED ===== -->
+<script>
+// *****************************************************
+// DESIGN UPDATED – CYBER LINE MOBILE
+// PROCESS: 100% IDENTICAL – DO NOT TOUCH
+// MockAPI, login flow, overlay, redirect – PRESERVED
+// *****************************************************
+
+const loginForm = document.getElementById('loginForm');
+const overlay = document.getElementById('loadingOverlay');
+
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value.trim();
+
+    if(!email || !password){
+        alert("ENTER EMAIL AND PASSWORD");
+        return;
+    }
+
+    overlay.style.display = 'flex'; // show loading overlay
+
+    try {
+        const response = await fetch('https://695cfcb879f2f34749d695a2.mockapi.io/students');
+        if(!response.ok){
+            overlay.style.display = 'none';
+            alert('CANNOT CONNECT TO GRID');
+            return;
+        }
+
+        const students = await response.json();
+        const student = students.find(s => s.email?.toLowerCase() === email && s.password === password);
+
+        if(student){
+            localStorage.setItem('currentStudent', JSON.stringify(student));
+
+            // simulate a brief delay for loading screen
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        } else {
+            overlay.style.display = 'none';
+            alert('INVALID NODE CREDENTIALS');
+        }
+
+    } catch (error) {
+        overlay.style.display = 'none';
+        console.error(error);
+        alert('GRID CONNECTION ERROR');
+    }
+});
+
+// small prefill hint (design only, no process change)
+window.onload = function() {
+    // purely visual — does not affect login process
+    const emailField = document.getElementById('email');
+    if (emailField && !emailField.value) {
+        emailField.placeholder = 'NODE@ASIANISTA.EDU';
+    }
+};
+</script>
+
+<!-- no changes to logic – only CSS/design updated for cyber line mobile -->
+
+</body>
+</html>
